@@ -1,0 +1,27 @@
+apiVersion: v2
+name: webapp
+description: Dynamic Flask web app deployed on EKS
+type: application
+version: 0.1.0
+appVersion: "1.0"
+[root@ip-172-31-37-55 webapp]# cat values.yaml 
+replicaCount: 2
+
+image:
+  repository: devangkubde88/flask-rds-app
+  tag: v1
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 5000
+
+ingress:
+  enabled: true
+  host: ""
+  path: /
+
+env:
+  DB_HOST: dynamic-webapp-db.c9ei2k6qm72t.ap-south-1.rds.amazonaws.com
+  DB_USER: admin
+  DB_NAME: appdb
