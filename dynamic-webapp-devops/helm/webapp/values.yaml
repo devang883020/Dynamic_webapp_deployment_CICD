@@ -1,10 +1,3 @@
-apiVersion: v2
-name: webapp
-description: Dynamic Flask web app deployed on EKS
-type: application
-version: 0.1.0
-appVersion: "1.0"
-[root@ip-172-31-37-55 webapp]# cat values.yaml 
 replicaCount: 2
 
 image:
@@ -14,14 +7,22 @@ image:
 
 service:
   type: ClusterIP
-  port: 5000
+  port: 80
 
 ingress:
   enabled: true
-  host: ""
-  path: /
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+  hosts:
+    - host: ""
+      paths:
+        - path: /
+          pathType: Prefix
 
 env:
-  DB_HOST: dynamic-webapp-db.c9ei2k6qm72t.ap-south-1.rds.amazonaws.com
-  DB_USER: admin
-  DB_NAME: appdb
+  DB_HOST: "dynamic-webapp-db.c9ei2k6qm72t.ap-south-1.rds.amazonaws.com"
+  DB_USER: "admin"
+  DB_NAME: "webappdb"
